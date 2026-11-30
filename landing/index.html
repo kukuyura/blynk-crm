@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="blynk — CRM и онлайн-запись для бьюти-мастеров. Записывайтесь на услуги легко и удобно." />
+  <title>blynk — ваша запись в пару кликов</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="blynk — на главную">
+      <img src="assets/logo.svg" width="36" height="36" alt="" />
+      <span>blynk</span>
+    </a>
+    <p class="top-note">Скоро запуск · blynk-crm.ru</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">CRM для бьюти</p>
+        <h1 id="hero-title" class="wordmark">blynk</h1>
+        <p class="headline">Ваша запись в пару кликов</p>
+        <p class="lede">Записывайтесь на услуги легко и удобно — забота о вас в деталях.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:hello@blynk-crm.ru">Оставить заявку</a>
+          <a class="btn btn-ghost" href="#features">Как это работает</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          class="mockup"
+          src="assets/app-mockup.png"
+          width="720"
+          height="900"
+          alt="Интерфейс приложения blynk: онлайн-запись и управление визитами"
+        />
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-title">
+      <h2 id="features-title">Онлайн-запись без переписок</h2>
+      <p class="section-lede">Мастер ведёт расписание и клиентов. Клиент выбирает услугу и время сам или с ИИ-помощником.</p>
+      <ul class="feature-list">
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h3>Онлайн-запись в любое время</h3>
+            <p>Свободные слоты считаются по реальному расписанию мастера.</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a6 6 0 0 1 6 6v2.2l1.4 2.8A1 1 0 0 1 18.5 16H5.5a1 1 0 0 1-.9-1.5L6 11.2V9a6 6 0 0 1 6-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 17a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h3>Напоминания о записи</h3>
+            <p>Меньше неявок — клиент не забывает о визите.</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7-4.4-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Удобное управление записями</h3>
+            <p>Перенос и отмена без путаницы в мессенджерах.</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>ИИ-помощник</h3>
+            <p>Подскажет услугу и свободное время — запись только после вашего «да».</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" width="28" height="28" alt="" />
+      <span>blynk</span>
+    </div>
+    <p>Забота о вас — в деталях</p>
+    <p class="fine">© <span id="year"></span> blynk · альфа-версия готовится</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
