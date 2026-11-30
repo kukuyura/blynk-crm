@@ -12,11 +12,11 @@ on:
       run_bootstrap:
         description: "Also run nginx bootstrap (first time)"
         type: boolean
-        default: false
+        default: true
       run_certbot:
         description: "Request HTTPS via certbot (DNS must already point here)"
         type: boolean
-        default: false
+        default: true
 
 jobs:
   deploy:
@@ -49,8 +49,9 @@ jobs:
       - name: Publish files on VM
         uses: appleboy/ssh-action@v1.2.0
         env:
-          RUN_BOOTSTRAP: ${{ github.event.inputs.run_bootstrap || 'false' }}
-          RUN_CERTBOT: ${{ github.event.inputs.run_certbot || 'false' }}
+          # Push always bootstraps + certbot. Manual runs use the form defaults (true).
+          RUN_BOOTSTRAP: ${{ github.event_name == 'push' && 'true' || github.event.inputs.run_bootstrap }}
+          RUN_CERTBOT: ${{ github.event_name == 'push' && 'true' || github.event.inputs.run_certbot }}
         with:
           host: ${{ secrets.BLYNK_SSH_HOST }}
           username: ${{ secrets.BLYNK_SSH_USER }}
@@ -71,11 +72,20 @@ jobs:
             fi
 
             if [[ "${RUN_CERTBOT}" == "true" ]]; then
-              if command -v certbot >/dev/null; then
-                sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru --non-interactive --agree-tos --register-unsafely-without-email || \
-                  sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru --non-interactive --agree-tos -m admin@blynk-crm.ru
+              if ! command -v certbot >/dev/null; then
+                echo "Installing certbot..."
+                sudo apt-get update -y
+                sudo DEBIAN_FRONTEND=noninteractive apt-get install -y certbot python3-certbot-nginx
+              fi
+              # Prefer apex+www; if www DNS is wrong, fall back to apex only.
+              if sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru \
+                  --non-interactive --agree-tos --register-unsafely-without-email \
+                  --redirect; then
+                echo "HTTPS OK for blynk-crm.ru + www"
               else
-                echo "certbot not installed. Install: sudo apt-get install -y certbot python3-certbot-nginx"
-                exit 3
+                echo "www cert failed (check www DNS). Trying apex only..."
+                sudo certbot --nginx -d blynk-crm.ru \
+                  --non-interactive --agree-tos --register-unsafely-without-email \
+                  --redirect
               fi
             fi
