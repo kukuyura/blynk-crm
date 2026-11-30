@@ -30,6 +30,7 @@
 | [08](08-diagrams.md) | Схемы записи и ИИ | Блок 2.10 |
 | [09](09-vibe-coding.md) | Фреймворк вайбкодинга | Задача CTO |
 | [10](10-infra-yandex.md) | Инфра на общей ВМ | Задача CTO |
+| [11](11-domain-and-gha.md) | Домен + IP + GitHub Actions | Задача CTO / Юра |
 | [TEAM-BRIEF](TEAM-BRIEF.md) | Краткий ответ команде | Для PM / BA / Design |
 
 Лендинг-заглушка: [`/landing`](../landing/).

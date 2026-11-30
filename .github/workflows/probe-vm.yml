@@ -1,0 +1,44 @@
+name: Probe BLYNK VM
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets
+        env:
+          HOST: ${{ secrets.BLYNK_SSH_HOST }}
+          USER: ${{ secrets.BLYNK_SSH_USER }}
+          KEY: ${{ secrets.BLYNK_SSH_PRIVATE_KEY }}
+        run: |
+          missing=0
+          [[ -n "$HOST" ]] || { echo "Missing secret BLYNK_SSH_HOST"; missing=1; }
+          [[ -n "$USER" ]] || { echo "Missing secret BLYNK_SSH_USER"; missing=1; }
+          [[ -n "$KEY" ]] || { echo "Missing secret BLYNK_SSH_PRIVATE_KEY"; missing=1; }
+          exit $missing
+
+      - name: Probe remote host
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.BLYNK_SSH_HOST }}
+          username: ${{ secrets.BLYNK_SSH_USER }}
+          key: ${{ secrets.BLYNK_SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            set -e
+            echo "=== host ==="
+            hostname
+            uname -a
+            echo "=== listening web ports ==="
+            (ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null || true) | grep -E ':80 |:443 |:8080 |:3000 ' || echo "(none matched)"
+            echo "=== nginx ==="
+            if command -v nginx >/dev/null; then nginx -v 2>&1; ls /etc/nginx/sites-enabled 2>/dev/null || true; else echo "nginx: not installed"; fi
+            echo "=== caddy ==="
+            command -v caddy >/dev/null && caddy version || echo "caddy: not installed"
+            echo "=== docker ==="
+            command -v docker >/dev/null && docker ps --format 'table {{.Names}}\t{{.Ports}}\t{{.Status}}' || echo "docker: not installed"
+            echo "=== disk ==="
+            df -h / | tail -1
+            echo "=== done ==="

@@ -16,11 +16,11 @@ nginx (80/443)
 
 ## Сейчас (день 0)
 
-1. Купить домен `blynk-crm.ru` (DNS A/AAAA → IP ВМ).
-2. Положить статику из `/landing` в отдельный каталог.
-3. Добавить **отдельный** nginx `server { … }` с `server_name blynk-crm.ru www.blynk-crm.ru`.
-4. HTTPS: certbot только для этих имён.
-5. Заглушка-лендинг по брендбуку.
+1. Купить домен `blynk-crm.ru` (DNS A/AAAA → IP ВМ). ✅
+2. Секреты SSH и деплой через **GitHub Actions** (не руками в чат) — см. [11-domain-and-gha.md](11-domain-and-gha.md).
+3. Положить статику из `/landing` в `/var/www/blynk-crm` (workflow Deploy landing).
+4. Добавить **отдельный** nginx `server { … }` с `server_name blynk-crm.ru www.blynk-crm.ru`.
+5. HTTPS: certbot только для этих имён (флаг в workflow после DNS).
 
 ## Дальше (альфа)
 
@@ -29,7 +29,7 @@ nginx (80/443)
 | PostgreSQL | Отдельная database `blynk` + user `blynk` **или** Docker volume только для BLYNK |
 | API | Docker Compose в `/opt/blynk/` или systemd user service, порт localhost |
 | Web app | Тот же compose / static + API |
-| Yandex AI Studio | Ключ в `/opt/blynk/.env` (chmod 600), наружу только HTTPS к API Яндекса |
+| Yandex AI Studio | Ключ в GitHub Secrets → при деплое в `/opt/blynk/.env` (chmod 600) |
 | Логи | journald / docker logs с ротацией, не в общий access чужого сайта |
 
 ## Жёсткие правила
@@ -48,14 +48,17 @@ www.blynk-crm.ru      A     <VM_IP>
 app.blynk-crm.ru      A     <VM_IP>   # позже
 ```
 
-## Деплой лендинга (черновик команд на ВМ)
+## Деплой лендинга
+
+Предпочтительно: GitHub Actions → workflows `Probe BLYNK VM` / `Deploy landing`.
+
+Ручной запасной вариант на ВМ:
 
 ```bash
 sudo mkdir -p /var/www/blynk-crm
 sudo rsync -a ./landing/ /var/www/blynk-crm/
-# добавить sites-available/blynk-crm.ru → sites-enabled
-sudo nginx -t && sudo systemctl reload nginx
+sudo bash ./deploy/bootstrap-landing.sh
 sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru
 ```
 
-Точные пути зависят от того, что уже стоит на ВМ — при первом SSH сверим и зафиксируем в этом файле.
+Первый заход: workflow **Probe** покажет, что уже стоит (nginx/docker/порты), затем Deploy с `run_bootstrap=true`.
