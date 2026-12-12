@@ -22,7 +22,7 @@
 | Ограничения Alpha | `docs/15-alpha-tech-limits.md` |
 | Design system | `docs/design/design.md` |
 
-Лендинг: https://blynk-crm.ru (поправить A-запись `www` → тот же IP, что `@`).
+Лендинг: https://blynk-crm.ru (только apex; www не используем).
 
 ## Выводы для продукта (из CustDev + единого документа)
 
