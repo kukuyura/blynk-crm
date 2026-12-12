@@ -1,12 +1,12 @@
 :root {
   --accent: #8b7cf6;
+  --accent-deep: #6d5ae6;
   --accent-soft: #c5b8ff;
   --bg: #f3f0ff;
   --surface: #ffffff;
+  --glass: rgba(255, 255, 255, 0.72);
   --text: #29263d;
   --text-muted: rgba(41, 38, 61, 0.68);
-  --danger-soft: #ffe4ea;
-  --radius: 1.25rem;
   --font-display: "Syne", sans-serif;
   --font-body: "Manrope", sans-serif;
   --shadow: 0 24px 60px rgba(109, 90, 230, 0.18);
@@ -43,16 +43,16 @@ a {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(197, 184, 255, 0.7), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(139, 124, 246, 0.35), transparent 50%),
-    linear-gradient(180deg, #efeaff 0%, var(--bg) 42%, #ebe6ff 100%);
+    radial-gradient(ellipse 80% 50% at 8% -8%, rgba(197, 184, 255, 0.75), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 92% 8%, rgba(139, 124, 246, 0.38), transparent 50%),
+    linear-gradient(180deg, #efeaff 0%, var(--bg) 45%, #ebe6ff 100%);
 }
 
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.55;
+  filter: blur(42px);
+  opacity: 0.5;
   animation: drift 18s ease-in-out infinite;
 }
 
@@ -68,20 +68,19 @@ a {
   width: min(40vw, 360px);
   height: min(40vw, 360px);
   background: #8b7cf6;
-  top: 18%;
-  right: -8%;
+  top: 20%;
+  right: -10%;
   animation-delay: -6s;
   opacity: 0.28;
 }
 
 .blob-c {
-  width: min(36vw, 300px);
-  height: min(36vw, 300px);
+  width: min(34vw, 280px);
+  height: min(34vw, 280px);
   background: #ddd4ff;
-  bottom: 8%;
-  left: 35%;
+  bottom: 10%;
+  left: 40%;
   animation-delay: -11s;
-  opacity: 0.4;
 }
 
 @keyframes drift {
@@ -110,12 +109,13 @@ a {
   gap: 0.65rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   letter-spacing: -0.03em;
 }
 
 .brand img {
   display: block;
+  border-radius: 0.75rem;
 }
 
 .top-note {
@@ -135,7 +135,6 @@ a {
 }
 
 .hero-copy {
-  padding-bottom: clamp(1rem, 4vh, 3rem);
   animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -152,25 +151,24 @@ a {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(4.2rem, 14vw, 7.5rem);
+  font-size: clamp(4rem, 13vw, 7rem);
   line-height: 0.9;
   letter-spacing: -0.06em;
-  color: var(--text);
 }
 
 .headline {
-  margin: 1.25rem 0 0.75rem;
+  margin: 1.15rem 0 0.75rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  font-size: clamp(1.4rem, 3vw, 2rem);
   letter-spacing: -0.03em;
-  max-width: 18ch;
+  max-width: 16ch;
   text-wrap: balance;
 }
 
 .lede {
   margin: 0;
-  max-width: 34ch;
+  max-width: 38ch;
   color: var(--text-muted);
   font-size: 1.05rem;
 }
@@ -195,52 +193,111 @@ a {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: #fff;
   box-shadow: 0 12px 30px rgba(139, 124, 246, 0.35);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: #7a6aef;
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--glass);
   border: 1px solid rgba(139, 124, 246, 0.35);
-  color: var(--text);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
 }
 
 .btn-ghost:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .hero-visual {
   position: relative;
-  animation: rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  min-height: 420px;
+  animation: rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-.hero-visual::before {
-  content: "";
+.glow {
   position: absolute;
-  inset: 12% 8% 0;
+  inset: 10% 5% 0;
   background: radial-gradient(circle at 50% 30%, rgba(139, 124, 246, 0.35), transparent 65%);
-  filter: blur(20px);
-  z-index: 0;
+  filter: blur(18px);
 }
 
-.mockup {
+.brand-shot {
   position: relative;
   z-index: 1;
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(78vh, 760px);
-  object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(var(--shadow));
+  max-height: min(70vh, 520px);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.glass-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(41, 38, 61, 0.12);
+}
+
+.booking-card {
+  left: 4%;
+  top: 8%;
+  min-width: 220px;
+}
+
+.growth-card {
+  right: 2%;
+  bottom: 12%;
+  min-width: 200px;
+}
+
+.avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c5b8ff, #8b7cf6);
+  flex-shrink: 0;
+}
+
+.card-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.card-main {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.chev {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.spark {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: 0.35rem;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 63% 38%, 100% 50%, 63% 62%, 50% 100%, 37% 62%, 0% 50%, 37% 38%);
 }
 
 @keyframes rise {
@@ -291,7 +348,6 @@ a {
   grid-template-columns: auto 1fr;
   gap: 1rem;
   align-items: start;
-  padding: 0.25rem 0;
   border-top: 1px solid rgba(139, 124, 246, 0.18);
   padding-top: 1.25rem;
 }
@@ -344,25 +400,49 @@ a {
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
-    align-items: start;
+  }
+
+  .hero-visual {
+    min-height: 0;
+    order: 2;
+    display: flex;
+    flex-direction: column;
   }
 
   .hero-copy {
     order: 1;
-    padding-bottom: 0;
-  }
-
-  .hero-visual {
-    order: 2;
-    margin-top: 0.5rem;
   }
 
   .wordmark {
-    font-size: clamp(3.6rem, 18vw, 5.5rem);
+    font-size: clamp(3.4rem, 18vw, 5.2rem);
   }
 
-  .mockup {
-    max-height: 58vh;
+  .glow {
+    display: none;
+  }
+
+  .brand-shot {
+    order: 1;
+    max-height: 48vh;
+  }
+
+  .booking-card,
+  .growth-card {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    margin: 0.6rem 0 0;
+    width: 100%;
+  }
+
+  .booking-card {
+    order: 2;
+  }
+
+  .growth-card {
+    order: 3;
   }
 
   .cta-row {

@@ -1,26 +1,28 @@
 # blynk-crm
 
-CRM и онлайн-запись для бьюти-индустрии с ИИ-помощником (Yandex AI Studio).
+CRM и онлайн-запись для бьюти / wellness с ИИ-помощником (Yandex AI Studio).
 
 | | |
 |---|---|
-| Домен | `blynk-crm.ru` |
-| Инфра | Yandex Cloud (общая ВМ) |
+| Домен | https://blynk-crm.ru |
+| Инфра | Yandex Cloud (общая ВМ) · GitHub Actions |
 | Команда | БЮР-231 |
 | Сдача концепции | 23 января 2027 |
 
 ## Для команды
 
-Начните с **[docs/TEAM-BRIEF.md](docs/TEAM-BRIEF.md)** и карты **[docs/00-index.md](docs/00-index.md)**.
+- Бриф: [docs/TEAM-BRIEF.md](docs/TEAM-BRIEF.md)
+- Карта документов: [docs/00-index.md](docs/00-index.md)
+- Design system: [docs/design/design.md](docs/design/design.md)
+- Архитектура / ER: [docs/12-architecture.md](docs/12-architecture.md), [docs/13-er-diagram.md](docs/13-er-diagram.md)
 
-Лендинг-заглушка: **[landing/](landing/)**.
-
-Как мы пишем код с ИИ: **[docs/09-vibe-coding.md](docs/09-vibe-coding.md)** · правила агента: **[AGENTS.md](AGENTS.md)**.
+Лендинг: [landing/](landing/). Вайбкодинг: [docs/09-vibe-coding.md](docs/09-vibe-coding.md) · [AGENTS.md](AGENTS.md).
 
 ## Статус
 
-- [x] Технические артефакты блоков 1–3 (данные, запись, слоты, ИИ, ограничения, бета, схемы)
-- [x] Лендинг-заглушка под бренд
-- [x] GitHub Actions: probe VM + deploy landing (`docs/11-domain-and-gha.md`)
-- [ ] DNS + секреты SSH + первая выкладка на ВМ
-- [ ] Альфа API и web-приложение
+- [x] Техдоки Alpha (данные, запись, слоты, ИИ, ER, архитектура)
+- [x] Design system + обновлённый лендинг
+- [x] Deploy landing via GitHub Actions
+- [ ] FigJam доступ для CTO-агента
+- [ ] `www` DNS → тот же IP, что `@`
+- [ ] Alpha API + web app

@@ -1,5 +1,7 @@
 # 02. Последовательность онлайн-записи
 
+Детальные алгоритмы create / reschedule / cancel и анти-гонка: [14-booking-algorithms.md](14-booking-algorithms.md).
+
 ## Главный happy-path (UI)
 
 ```

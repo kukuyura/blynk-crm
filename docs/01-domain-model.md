@@ -1,112 +1,79 @@
 # 01. Основные данные системы
 
-Сущности альфы. Поля помечены: **обязательное** / опциональное / вычисляемое.
+Детализация сущностей Alpha. Полная ER: [13-er-diagram.md](13-er-diagram.md).
 
 ## Master (мастер)
 
-| Поле | Тип | Примечание |
+Рабочее пространство CRM. Часто частный специалист со смартфона (портрет «Алина»).
+
+| Поле | Обяз. | Заметки |
 |---|---|---|
-| `id` | UUID | **обязательное** |
-| `user_id` | UUID | связь с аккаунтом |
-| `display_name` | string | **обязательное** |
-| `specialization` | string[] | маникюр, брови, … |
-| `bio` | text | опционально |
-| `photo_url` | string | опционально |
-| `location_text` | string | адрес / «выезд» |
-| `timezone` | string | по умолчанию `Europe/Moscow` |
-| `status` | enum | `active` / `hidden` |
+| `id` | да | UUID |
+| `user_id` | да | аккаунт |
+| `display_name` | да | как видит клиент |
+| `slug` | да | персональная ссылка `/m/{slug}` |
+| `specialization` | желат. | маникюр, брови, … |
+| `bio` | нет | |
+| `photo_url` | нет | |
+| `location_text` | желат. | адрес / «выезд» — клиенту до записи |
+| `timezone` | да | default `Europe/Moscow` |
+| `status` | да | `active` / `hidden` |
+
+Связи: owns `services`, `working_hours`, `schedule_exceptions`, `appointments`; tracks `master_clients`.
 
 ## Client (клиент)
 
-| Поле | Тип | Примечание |
+| Поле | Обяз. | Заметки |
 |---|---|---|
-| `id` | UUID | **обязательное** |
-| `user_id` | UUID | связь с аккаунтом |
-| `display_name` | string | **обязательное** |
-| `phone` | string | **обязательное** для связи |
-| `email` | string | опционально |
-| `notes_private` | text | только для мастера; не отдаём ИИ клиенту |
+| `id` | да | |
+| `user_id` | да | |
+| `display_name` | да | |
+| `phone` | да | связь / напоминания |
+| `email` | нет | |
 
-Связь мастер↔клиент появляется при первой записи (`MasterClient` с `first_seen_at`, `last_visit_at`).
+В контексте мастера (`master_clients`): `notes_private`, `first_seen_at`, `last_visit_at`.  
+Заметки **не** отдаются ИИ и другим клиентам.
 
-## Service (услуга)
+## Service (услуга) и цена
 
-| Поле | Тип | Примечание |
+Цена в Alpha — поле услуги (отдельной сущности Price нет).
+
+| Поле | Обяз. | Заметки |
 |---|---|---|
-| `id` | UUID | **обязательное** |
-| `master_id` | UUID | **обязательное** — услуга принадлежит мастеру |
-| `name` | string | **обязательное** |
-| `description` | text | опционально |
-| `category` | string | бьюти / массаж / … |
-| `duration_min` | int | **обязательное**, шаг 5–15 мин |
-| `price_amount` | int | **обязательное**, в копейках |
-| `price_currency` | string | `RUB` |
-| `is_active` | bool | скрытые услуги не в каталоге и не в ИИ |
-| `image_url` | string | опционально |
-
-Цена не отдельная сущность в альфе: она поле услуги. История цен — позже.
+| `master_id` | да | услуга принадлежит мастеру |
+| `name` | да | |
+| `description` | нет | важно для выбора и ИИ |
+| `category` | нет | фильтры UI |
+| `duration_min` | да | влияет на слоты |
+| `price_amount` | да | копейки |
+| `price_currency` | да | `RUB` |
+| `is_active` | да | false → скрыта из каталога и ИИ |
+| `image_url` | нет | |
 
 ## Schedule (расписание)
 
-Два уровня:
+Не храним готовые слоты. Храним правила:
 
-### WorkingHours (шаблон недели)
+- `working_hours` — шаблон недели  
+- `schedule_exceptions` — выходные, кастомные часы, блоки  
 
-| Поле | Тип | Примечание |
-|---|---|---|
-| `master_id` | UUID | **обязательное** |
-| `weekday` | 0–6 | **обязательное** |
-| `start_time` | time | например `10:00` |
-| `end_time` | time | например `19:00` |
-| `is_day_off` | bool | |
-
-### ScheduleException (исключения)
-
-| Поле | Тип | Примечание |
-|---|---|---|
-| `master_id` | UUID | |
-| `date` | date | |
-| `type` | enum | `day_off` / `custom_hours` / `blocked_interval` |
-| `start_time` / `end_time` | time | для блокировок и кастомных часов |
-| `reason` | string | опционально |
+Слоты = функция(правила, duration услуги, busy appointments). См. [03](03-slot-availability.md), [14](14-booking-algorithms.md).
 
 ## Appointment (запись)
 
-| Поле | Тип | Примечание |
+| Поле | Обяз. | Заметки |
 |---|---|---|
-| `id` | UUID | **обязательное** |
-| `master_id` | UUID | **обязательное** |
-| `client_id` | UUID | **обязательное** |
-| `service_id` | UUID | **обязательное** |
-| `starts_at` | timestamptz | **обязательное** |
-| `ends_at` | timestamptz | **вычисляемое** = start + duration (+ буфер, если есть) |
-| `status` | enum | см. ниже |
-| `source` | enum | `ui` / `ai` / `master_manual` |
-| `price_snapshot` | int | цена на момент записи |
-| `duration_snapshot` | int | длительность на момент записи |
-| `created_at` / `updated_at` | timestamptz | |
-
-### Статусы записи
-
-```
-draft → pending → confirmed → completed
-                 ↘ cancelled
-                 ↘ no_show
-                 ↘ rescheduled (старая закрывается, создаётся новая)
-```
-
-В альфе можно упростить до: `confirmed` | `cancelled` | `completed` | `no_show`, если нет ручного подтверждения мастером.
-
-## Вспомогательные сущности альфы
-
-- **User** — телефон/email, роль (`master` | `client`), auth.
-- **AiSession** — диалог ИИ: `client_id`, состояние слотов записи, история сообщений (кратко).
-- **Notification** (желательно) — тип, канал, статус отправки.
+| `master_id`, `client_id`, `service_id` | да | |
+| `starts_at`, `ends_at` | да | ends вычисляется |
+| `status` | да | см. ER |
+| `source` | да | `ui` / `ai` / `master_manual` |
+| `price_snapshot`, `duration_snapshot` | да | фиксация на момент записи |
+| `replaces_id` | нет | при переносе |
 
 ## Инварианты
 
-1. Услуга всегда принадлежит одному мастеру.
-2. Запись ссылается на снимки цены/длительности — прайс потом можно менять.
-3. Две активные записи одного мастера не пересекаются по `[starts_at, ends_at)`.
-4. Клиент не видит чужие персональные данные.
-5. ИИ читает только `is_active` услуги и свободные слоты API — не «из головы».
+1. Услуга всегда принадлежит одному мастеру.  
+2. Активные записи одного мастера не пересекаются.  
+3. Клиент не видит чужие ПДн.  
+4. ИИ читает только активный каталог и API-слоты.  
+5. Статус записи одинаков для мастера и клиента.  
