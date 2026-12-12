@@ -155,11 +155,11 @@ CHECK (appointments.ends_at > appointments.starts_at);
 
 | Статус | Блокирует слот? |
 |---|---|
-| `pending` | да (если включим approve мастером) |
+| `pending` | да (Alpha: заявка ждёт approve мастера) |
 | `confirmed` | да |
 | `completed` | нет (прошлое) |
 | `cancelled` | нет |
 | `no_show` | нет |
 | `rescheduled` | нет (терминальный для старой записи) |
 
-Alpha-по умолчанию: auto-confirm → сразу `confirmed`.
+Alpha: клиент создаёт `pending` → мастер approve → `confirmed` (см. [16-mvp-product-decisions.md](16-mvp-product-decisions.md)).

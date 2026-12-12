@@ -77,15 +77,9 @@ jobs:
                 sudo apt-get update -y
                 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y certbot python3-certbot-nginx
               fi
-              # Prefer apex+www; if www DNS is wrong, fall back to apex only.
-              if sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru \
-                  --non-interactive --agree-tos --register-unsafely-without-email \
-                  --redirect; then
-                echo "HTTPS OK for blynk-crm.ru + www"
-              else
-                echo "www cert failed (check www DNS). Trying apex only..."
-                sudo certbot --nginx -d blynk-crm.ru \
-                  --non-interactive --agree-tos --register-unsafely-without-email \
-                  --redirect
-              fi
+              # Apex only — www is intentionally out of scope.
+              sudo certbot --nginx -d blynk-crm.ru \
+                --non-interactive --agree-tos --register-unsafely-without-email \
+                --redirect
+              echo "HTTPS OK for blynk-crm.ru"
             fi

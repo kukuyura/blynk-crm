@@ -19,8 +19,8 @@ nginx (80/443)
 1. Купить домен `blynk-crm.ru` (DNS A/AAAA → IP ВМ). ✅
 2. Секреты SSH и деплой через **GitHub Actions** (не руками в чат) — см. [11-domain-and-gha.md](11-domain-and-gha.md).
 3. Положить статику из `/landing` в `/var/www/blynk-crm` (workflow Deploy landing).
-4. Добавить **отдельный** nginx `server { … }` с `server_name blynk-crm.ru www.blynk-crm.ru`.
-5. HTTPS: certbot только для этих имён (флаг в workflow после DNS).
+4. Добавить **отдельный** nginx `server { … }` с `server_name blynk-crm.ru` (www не используем).
+5. HTTPS: certbot только для apex (флаг в workflow после DNS).
 
 ## Дальше (альфа)
 
@@ -44,8 +44,8 @@ nginx (80/443)
 
 ```text
 blynk-crm.ru          A     <VM_IP>
-www.blynk-crm.ru      A     <VM_IP>
 app.blynk-crm.ru      A     <VM_IP>   # позже
+# www не используем
 ```
 
 ## Деплой лендинга
@@ -58,7 +58,7 @@ app.blynk-crm.ru      A     <VM_IP>   # позже
 sudo mkdir -p /var/www/blynk-crm
 sudo rsync -a ./landing/ /var/www/blynk-crm/
 sudo bash ./deploy/bootstrap-landing.sh
-sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru
+sudo certbot --nginx -d blynk-crm.ru
 ```
 
 Первый заход: workflow **Probe** покажет, что уже стоит (nginx/docker/порты), затем Deploy с `run_bootstrap=true`.

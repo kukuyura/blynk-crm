@@ -34,4 +34,4 @@ fi
 sudo nginx -t
 sudo systemctl reload nginx
 echo "==> nginx site blynk-crm.ru enabled (HTTP). Run certbot after DNS propagates:"
-echo "    sudo certbot --nginx -d blynk-crm.ru -d www.blynk-crm.ru"
+echo "    sudo certbot --nginx -d blynk-crm.ru"

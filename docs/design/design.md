@@ -4,7 +4,7 @@
 
 1. Брендборд «Blynk smarter work. happier clients.» (фото в чате / `landing/assets/brand-board.jpg`)
 2. Палитра Lavender Tech (`#8B7CF6` …)
-3. Единый документ проекта + User Flow (Figma board — **нет доступа у MCP-аккаунта**; нужна шара can view на `MkoGfzlqPUql4vMuKzqLRN`)
+3. Единый документ проекта + User Flow (FigJam `MkoGfzlqPUql4vMuKzqLRN` — доступ у CTO через MCP OK)
 
 ## Brand
 
@@ -40,11 +40,13 @@
 
 ## Typography
 
-- Display / wordmark: **Syne** (или близкий geometric sans)
+- Display / wordmark: **Outfit** (geometric sans; близко к брендборду)
 - Body / UI: **Manrope**
 - Не использовать Inter / Roboto / Arial как brand default
 
-Иерархия лендинга: бренд (Blynk) крупнее любого подзаголовка.
+Hero лендинга = **левый нижний** фрагмент `brand-board.jpg` (белый shell, nav, headline 3 строки, 2 glass-карточки). Не вставлять весь брендборд как hero-картинку.
+
+Иерархия лендинга: бренд (Blynk) — первая строка headline.
 
 ## Shape & depth
 

@@ -11,7 +11,7 @@
 | Drive: Единый документ проекта, материалы BA, WBS, бренд | Прочитано |
 | CustDev / паспорт / гайды интервью (файлы в чате) | Прочитано |
 | Брендборд «smarter work. happier clients.» | Прочитано → `docs/design/design.md` |
-| FigJam User Flow `MkoGfzlqPUql4vMuKzqLRN` | **Нет доступа** у Figma MCP — нужна шара *can view* |
+| FigJam User Flow `MkoGfzlqPUql4vMuKzqLRN` | Прочитано (Figma MCP OK) |
 
 ## Карта документов
 
@@ -34,6 +34,7 @@
 | [12](12-architecture.md) | Общая схема системы |
 | [13](13-er-diagram.md) | ER / БД |
 | [15](15-alpha-tech-limits.md) | Ограничения Alpha + интеграции |
+| [16](16-mvp-product-decisions.md) | **MVP-решения основателя** (шаринг команде) |
 
 ### Процесс и инфра
 | Doc | Содержание |
@@ -44,12 +45,9 @@
 | [design](design/design.md) | Design system |
 | [TEAM-BRIEF](TEAM-BRIEF.md) | Кратко для команды |
 
-## Открытые продуктовые вопросы
+## Продуктовые решения Alpha
 
-1. Auto-confirm vs approve мастером  
-2. Deadline переноса/отмены  
-3. Каталог мастеров vs только персональная ссылка в Alpha  
-4. Канал уведомлений №1  
-5. Доступ к FigJam для CTO-агента  
+Зафиксированы 12 дек 2026 → **[16-mvp-product-decisions.md](16-mvp-product-decisions.md)**  
+(approve мастером · без дедлайна отмены · буфер 0 · только `/m/{slug}` · Telegram · AI-креды у основателя · Postgres в Docker на ВМ)
 
-Лендинг: [`/landing`](../landing/).
+Лендинг: [`/landing`](../landing/) · только apex `blynk-crm.ru` (www не используем).
